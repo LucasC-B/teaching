@@ -12,6 +12,13 @@ class ProdutoSchema(BaseModel):
     quantidade: Optional[int] = None
     valor: float
 
+class ProdutoUpdateSchema(BaseModel):
+    """Payload esperado para atualização de produtos."""
+
+    id: int
+    nome: str
+    quantidade: Optional[int] = None
+    valor: float
 
 class ProdutoBuscaSchema(BaseModel):
     """Estrutura de busca por produto usando o identificador."""

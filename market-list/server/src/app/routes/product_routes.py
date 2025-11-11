@@ -7,6 +7,7 @@ from src.app.schemas import (
     ProdutoBuscaPorNomeSchema,
     ProdutoBuscaSchema,
     ProdutoDelSchema,
+    ProdutoUpdateSchema,
     ProdutoSchema,
     ProdutoViewSchema,
     apresenta_produto,
@@ -17,6 +18,7 @@ from src.core.use_cases.add_product import AddProductUseCase
 from src.core.use_cases.delete_product import DeleteProductUseCase
 from src.core.use_cases.get_product import GetProductUseCase
 from src.core.use_cases.list_products import ListProductsUseCase
+from src.core.use_cases.update_product import UpdateProductUseCase
 
 produto_tag = Tag(
     name="Produto",
@@ -27,6 +29,7 @@ produto_tag = Tag(
 def register_product_routes(
     app,
     add_use_case: AddProductUseCase,
+    update_use_case: UpdateProductUseCase,
     list_use_case: ListProductsUseCase,
     get_use_case: GetProductUseCase,
     delete_use_case: DeleteProductUseCase,
@@ -50,6 +53,31 @@ def register_product_routes(
             return {"mesage": str(error)}, 409
         except Exception:
             return {"mesage": "Não foi possível salvar novo item :/"}, 400
+        
+    @app.put(
+        "/produto",
+        tags=[produto_tag],
+        responses={
+            "200": ProdutoViewSchema,
+            "404": ErrorSchema,
+            "409": ErrorSchema,
+            "400": ErrorSchema,
+        },
+    )
+    def update_produto(body: ProdutoUpdateSchema):
+        """Atualiza um produto existente na base de dados."""
+        try:
+            produto = update_use_case.execute(
+                body.id, body.nome, body.quantidade, body.valor
+            )
+            return apresenta_produto(produto), 200
+        except ProductNotFound as error:
+            return {"mesage": str(error)}, 404
+        except ProductAlreadyExists as error:
+            return {"mesage": str(error)}, 409
+        except Exception as e:
+        
+            return {"mesage": "Não foi possível atualizar o item :/"}, 400
 
     @app.get(
         "/produtos",

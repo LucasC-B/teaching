@@ -38,6 +38,33 @@ class SqlAlchemyProductRepository(ProductRepository):
         finally:
             session.close()
 
+    def update(self, product: Product) -> Product:
+        session = self._session_factory()
+        try:
+            model = (
+                session.query(ProductModel)
+                .filter(ProductModel.id == product.id)
+                .first()
+            )
+            if not model:
+                raise ValueError("Produto não encontrado para atualização.")
+
+            model.nome = product.nome
+            model.quantidade = product.quantidade
+            model.valor = product.valor
+
+            session.commit()
+            session.refresh(model)
+            return product_mapper.to_domain(model)
+        except IntegrityError:
+            session.rollback()
+            raise
+        except Exception:
+            session.rollback()
+            raise
+        finally:
+            session.close()
+
     def list_all(self) -> List[Product]:
         session = self._session_factory()
         try:

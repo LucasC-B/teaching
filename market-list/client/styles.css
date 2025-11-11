@@ -102,6 +102,18 @@ header {
     font-weight: bolder;
 }
 
+.edit, .save {
+    cursor: pointer;
+}
+.edit:hover {
+    color: #008CBA;
+    font-weight: bolder;
+}
+.save:hover {
+    color: #4CAF50;
+    font-weight: bolder;
+}
+
 table,
 th,
 td {
@@ -117,15 +129,21 @@ td {
 
 table{
     background-color: white;
-    width: 50%;
+    width: 60%;
 }
 
-tr:nth-child(odd){
+tbody tr:nth-child(odd){
     background-color: #eee;
 }
 
 th:nth-child(1){
-    width: 80%;
+    width: 70%;
+}
+
+th:nth-child(4), th:nth-child(5),
+td:nth-child(4), td:nth-child(5) {
+    text-align: center;
+    width: 5%;
 }
 
 tr:hover {
